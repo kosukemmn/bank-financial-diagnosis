@@ -1,0 +1,6 @@
+.next/
+node_modules/
+work/pnpm-download/
+*.log
+.env
+.env*.local
