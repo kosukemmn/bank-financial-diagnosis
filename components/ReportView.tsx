@@ -5,8 +5,13 @@ import { ScoreCard } from "./ScoreCard";
 
 function renderComparisonValue(row: IndustryComparisonRow, value?: number) {
   if (value === undefined || !Number.isFinite(value)) return "未登録";
-  if (row.key === "cashToMonthlySales" || row.key === "debtToMonthlySales") return value.toFixed(1);
+  if (row.valueType === "number") return value.toFixed(1);
   return formatPercent(value);
+}
+
+function renderOverallRating(result: DiagnosisResult) {
+  if (!result.overallRating || result.overallScore === null) return "未判定";
+  return `${result.overallRating}（${result.overallScore}点）`;
 }
 
 export function IndustryComparisonTable({ result }: { result: DiagnosisResult }) {
@@ -25,11 +30,11 @@ export function IndustryComparisonTable({ result }: { result: DiagnosisResult })
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="bg-bankLight text-left">
-            <th className="px-4 py-3 font-semibold">指標</th>
-            <th className="px-4 py-3 text-right font-semibold">自社</th>
+            <th className="px-4 py-3 font-semibold">指標名</th>
+            <th className="px-4 py-3 text-right font-semibold">自社数値</th>
             <th className="px-4 py-3 text-right font-semibold">業界平均</th>
-            <th className="px-4 py-3 text-right font-semibold">差異</th>
-            <th className="px-4 py-3 font-semibold">評価</th>
+            <th className="px-4 py-3 font-semibold">判定</th>
+            <th className="px-4 py-3 font-semibold">コメント</th>
           </tr>
         </thead>
         <tbody>
@@ -38,8 +43,8 @@ export function IndustryComparisonTable({ result }: { result: DiagnosisResult })
               <td className="px-4 py-3 font-semibold">{row.label}</td>
               <td className="px-4 py-3 text-right">{renderComparisonValue(row, row.ownValue)}</td>
               <td className="px-4 py-3 text-right">{renderComparisonValue(row, row.benchmarkValue)}</td>
-              <td className="px-4 py-3 text-right">{renderComparisonValue(row, row.difference)}</td>
               <td className="px-4 py-3">{row.evaluation}</td>
+              <td className="px-4 py-3 leading-6">{row.comment}</td>
             </tr>
           ))}
         </tbody>
@@ -80,7 +85,7 @@ export function ReportView({ state, result }: { state: DiagnosisState; result: D
           tone="bank"
         />
         <ScoreCard
-          label="業界比較スコア"
+          label="業界比較参考スコア"
           score={result.isIndustryComparisonAvailable ? result.industryComparisonScore : null}
           statusLabel="未判定"
           tone="gold"
@@ -88,9 +93,16 @@ export function ReportView({ state, result }: { state: DiagnosisState; result: D
       </section>
 
       <section className="mt-7">
-        <h3 className="text-xl font-bold text-navy">総合診断コメント</h3>
-        <p className="mt-3 leading-7 text-slate-700">{result.gapComment}</p>
-        <p className="mt-3 rounded-md bg-bankLight p-4 leading-7 text-slate-700">{comparison.comment}</p>
+        <h3 className="text-xl font-bold text-navy">総合診断</h3>
+        <div className="mt-3 rounded-md border border-slate-200 bg-slate-50 p-4">
+          <p className="text-lg font-bold text-navy">総合評点: {renderOverallRating(result)}</p>
+          <p className="mt-2 leading-7 text-slate-700">理由: {result.overallRatingReason}</p>
+          <p className="mt-2 leading-7 text-slate-700">{result.gapComment}</p>
+        </div>
+        <div className="mt-3 rounded-md bg-bankLight p-4 leading-7 text-slate-700">
+          <p className="font-semibold text-bank">同業比の強み・弱み</p>
+          <p className="mt-1">{comparison.comment}</p>
+        </div>
       </section>
 
       <section className="mt-7 grid gap-6 lg:grid-cols-2">
@@ -116,6 +128,9 @@ export function ReportView({ state, result }: { state: DiagnosisState; result: D
           <h3 className="text-xl font-bold text-navy">業界平均比較</h3>
           <p className="text-sm text-muted">
             データ出所: {comparison.sourceName ?? "未登録"} / 対象年度: {comparison.fiscalYear ?? "未登録"} / 分類レベル: {comparison.classificationLevel}
+          </p>
+          <p className="text-sm text-muted">
+            この比較は総合評点を直接決めるものではなく、財務診断コメントを補強する参考情報です。
           </p>
         </div>
         <IndustryComparisonTable result={result} />
@@ -170,7 +185,7 @@ export function ReportView({ state, result }: { state: DiagnosisState; result: D
       <section className="mt-7">
         <h3 className="text-xl font-bold text-navy">免責事項</h3>
         <p className="mt-3 text-sm leading-6 text-slate-600">
-          本診断は、決算書、ヒアリング内容、登録された業界平均データをもとにした参考比較です。
+          本診断は、決算書、ヒアリング内容、登録された業界平均データをもとにした参考診断です。
           金融機関による正式な格付け、融資可否、融資条件を保証するものではありません。
           業界平均値は対象年度、調査対象、業種分類、企業規模などにより異なるため、参考情報として取り扱ってください。
         </p>

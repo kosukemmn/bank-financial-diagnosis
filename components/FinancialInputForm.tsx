@@ -27,6 +27,7 @@ const groups: { title: string; fields: { key: keyof FinancialStatements; label: 
       { key: "shortTermDebt", label: "短期借入金" },
       { key: "currentPortionLongTermDebt", label: "1年以内返済長期借入金" },
       { key: "longTermDebt", label: "長期借入金" },
+      { key: "accountsPayable", label: "買掛金" },
       { key: "currentLiabilities", label: "流動負債" },
       { key: "fixedLiabilities", label: "固定負債" },
       { key: "netAssets", label: "純資産" }

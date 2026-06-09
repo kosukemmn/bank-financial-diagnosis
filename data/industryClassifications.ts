@@ -10,12 +10,28 @@ export const industryClassifications: IndustryClassification[] = [
     smallName: "一般土木建築工事業"
   },
   {
+    largeCode: "D",
+    largeName: "建設業",
+    middleCode: "D00",
+    middleName: "建設業",
+    smallCode: "D00-AVG-001",
+    smallName: "建設業"
+  },
+  {
     largeCode: "E",
     largeName: "製造業",
     middleCode: "E09",
     middleName: "食料品製造業",
     smallCode: "E09-01-001",
     smallName: "パン・菓子製造業"
+  },
+  {
+    largeCode: "E",
+    largeName: "製造業",
+    middleCode: "E00",
+    middleName: "製造業",
+    smallCode: "E00-AVG-001",
+    smallName: "製造業"
   },
   {
     largeCode: "G",
@@ -34,12 +50,36 @@ export const industryClassifications: IndustryClassification[] = [
     smallName: "食料品スーパー"
   },
   {
+    largeCode: "I",
+    largeName: "卸売業，小売業",
+    middleCode: "I50",
+    middleName: "卸売業",
+    smallCode: "I50-AVG-001",
+    smallName: "卸売業"
+  },
+  {
+    largeCode: "I",
+    largeName: "卸売業，小売業",
+    middleCode: "I56",
+    middleName: "小売業",
+    smallCode: "I56-AVG-001",
+    smallName: "小売業"
+  },
+  {
     largeCode: "K",
     largeName: "不動産業，物品賃貸業",
     middleCode: "K68",
     middleName: "不動産取引業",
     smallCode: "K68-01-001",
     smallName: "不動産代理・仲介業"
+  },
+  {
+    largeCode: "K",
+    largeName: "不動産業，物品賃貸業",
+    middleCode: "K00",
+    middleName: "不動産業",
+    smallCode: "K00-AVG-001",
+    smallName: "不動産業"
   },
   {
     largeCode: "L",
@@ -60,6 +100,22 @@ export const industryClassifications: IndustryClassification[] = [
   {
     largeCode: "M",
     largeName: "宿泊業，飲食サービス業",
+    middleCode: "M75",
+    middleName: "宿泊業",
+    smallCode: "M75-AVG-001",
+    smallName: "宿泊業"
+  },
+  {
+    largeCode: "M",
+    largeName: "宿泊業，飲食サービス業",
+    middleCode: "M76",
+    middleName: "飲食店",
+    smallCode: "M76-AVG-001",
+    smallName: "飲食業"
+  },
+  {
+    largeCode: "M",
+    largeName: "宿泊業，飲食サービス業",
     middleCode: "M76",
     middleName: "飲食店",
     smallCode: "M76-02-001",
@@ -72,6 +128,14 @@ export const industryClassifications: IndustryClassification[] = [
     middleName: "娯楽業",
     smallCode: "N80-01-001",
     smallName: "フィットネスクラブ"
+  },
+  {
+    largeCode: "N",
+    largeName: "生活関連サービス業，娯楽業",
+    middleCode: "N78",
+    middleName: "洗濯・理容・美容・浴場業",
+    smallCode: "N78-AVG-001",
+    smallName: "美容業"
   },
   {
     largeCode: "O",
@@ -88,6 +152,22 @@ export const industryClassifications: IndustryClassification[] = [
     middleName: "医療業",
     smallCode: "P83-01-001",
     smallName: "一般診療所"
+  },
+  {
+    largeCode: "P",
+    largeName: "医療，福祉",
+    middleCode: "P00",
+    middleName: "医療・福祉",
+    smallCode: "P00-AVG-001",
+    smallName: "医療・福祉"
+  },
+  {
+    largeCode: "H",
+    largeName: "運輸業，郵便業",
+    middleCode: "H44",
+    middleName: "道路貨物運送業",
+    smallCode: "H44-AVG-001",
+    smallName: "運送業"
   },
   {
     largeCode: "R",

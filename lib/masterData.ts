@@ -94,7 +94,11 @@ export function parseIndustryBenchmarks(text: string): IndustryBenchmark[] {
       equityRatio: numberValue(row, "equityRatio"),
       currentRatio: numberValue(row, "currentRatio"),
       cashToMonthlySales: numberValue(row, "cashToMonthlySales"),
-      debtToMonthlySales: numberValue(row, "debtToMonthlySales")
+      debtToMonthlySales: numberValue(row, "debtToMonthlySales"),
+      debtRepaymentYears: numberValue(row, "debtRepaymentYears"),
+      receivableCollectionMonths: numberValue(row, "receivableCollectionMonths"),
+      inventoryTurnoverMonths: numberValue(row, "inventoryTurnoverMonths"),
+      payablePaymentMonths: numberValue(row, "payablePaymentMonths")
     };
     if (!["small", "middle", "large"].includes(item.level) || !item.code || !item.sourceName || !item.fiscalYear) {
       throw new Error("業界平均マスタには level, code, sourceName, fiscalYear が必要です。levelは small/middle/large のいずれかです。");
@@ -107,4 +111,4 @@ export const classificationCsvTemplate =
   "largeCode,largeName,middleCode,middleName,smallCode,smallName\nM,宿泊業，飲食サービス業,M76,飲食店,M76-99-001,サンプル飲食店";
 
 export const benchmarkCsvTemplate =
-  "level,code,sourceName,fiscalYear,grossProfitMargin,operatingProfitMargin,ordinaryProfitMargin,equityRatio,currentRatio,cashToMonthlySales,debtToMonthlySales\nsmall,M76-99-001,自社マスタ,2024年度,70,6,5,20,120,1.2,6";
+  "level,code,sourceName,fiscalYear,grossProfitMargin,operatingProfitMargin,ordinaryProfitMargin,equityRatio,currentRatio,cashToMonthlySales,debtToMonthlySales,debtRepaymentYears,receivableCollectionMonths,inventoryTurnoverMonths,payablePaymentMonths\nsmall,M76-99-001,自社マスタ,2024年度,70,6,5,20,120,1.2,6,10,1.0,0.5,0.8";

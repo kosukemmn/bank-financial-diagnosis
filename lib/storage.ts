@@ -20,6 +20,7 @@ export const emptyFinancials: FinancialStatements = {
   shortTermDebt: null,
   currentPortionLongTermDebt: null,
   longTermDebt: null,
+  accountsPayable: null,
   currentLiabilities: null,
   fixedLiabilities: null,
   netAssets: null

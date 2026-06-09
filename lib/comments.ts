@@ -65,6 +65,9 @@ export function buildComments(result: DiagnosisResult): string[] {
   if ((result.managementVisibilityScore ?? 0) < 50) {
     comments.push("社長アンケートでは、月次数字や資金繰りの見える化に改善余地があります。");
   }
+  if (result.industryComparison.rows.length > 0) {
+    comments.push(result.industryComparison.comment);
+  }
   if (comments.length === 0) {
     comments.push("現時点で大きな警戒項目は限定的です。数字の定期確認と金融機関向け説明資料の整備を継続してください。");
   }

@@ -66,6 +66,7 @@ export type FinancialStatements = {
   shortTermDebt: number | null;
   currentPortionLongTermDebt: number | null;
   longTermDebt: number | null;
+  accountsPayable: number | null;
   currentLiabilities: number | null;
   fixedLiabilities: number | null;
   netAssets: number | null;
@@ -88,6 +89,9 @@ export type CalculatedIndicators = {
   ordinaryMarginRatio: number | null;
   debtMonthlySalesRatio: number | null;
   debtRepaymentYears: number | null;
+  receivableCollectionMonths: number | null;
+  inventoryTurnoverMonths: number | null;
+  payablePaymentMonths: number | null;
   liquidityRatio: number | null;
   currentRatio: number | null;
   fixedLongTermFitRatio: number | null;
@@ -109,6 +113,10 @@ export type IndustryBenchmark = {
   currentRatio?: number;
   cashToMonthlySales?: number;
   debtToMonthlySales?: number;
+  debtRepaymentYears?: number;
+  receivableCollectionMonths?: number;
+  inventoryTurnoverMonths?: number;
+  payablePaymentMonths?: number;
 };
 
 export type IndustryComparisonRow = {
@@ -117,7 +125,9 @@ export type IndustryComparisonRow = {
   ownValue: number;
   benchmarkValue?: number;
   difference?: number;
-  evaluation: string;
+  evaluation: "業界平均より良好" | "業界平均並み" | "業界平均より劣後";
+  comment: string;
+  valueType: "percent" | "number";
 };
 
 export type IndustryComparison = {
@@ -132,11 +142,16 @@ export type IndustryComparison = {
   comment: string;
 };
 
+export type OverallRating = "S" | "A" | "AB" | "B" | "BC" | "C" | "CD" | "D";
+
 export type DiagnosisResult = {
   managementVisibilityScore: number | null;
   financialScore: number | null;
   industryComparisonScore?: number | null;
   totalScore: number | null;
+  overallScore: number | null;
+  overallRating: OverallRating | null;
+  overallRatingReason: string;
   profitabilityScore: number | null;
   safetyScore: number | null;
   repaymentScore: number | null;

@@ -41,6 +41,18 @@ export function calculateIndicators(
     hasValue(financials.ordinaryProfit) && hasValue(financials.depreciation) && repaySource > 0
       ? totalDebt / repaySource
       : null;
+  const receivableCollectionMonths =
+    hasValue(financials.accountsReceivable) && hasValue(financials.sales) && n(financials.sales) > 0
+      ? n(financials.accountsReceivable) / (n(financials.sales) / 12)
+      : null;
+  const inventoryTurnoverMonths =
+    hasValue(financials.inventory) && hasValue(financials.costOfSales) && n(financials.costOfSales) > 0
+      ? n(financials.inventory) / (n(financials.costOfSales) / 12)
+      : null;
+  const payablePaymentMonths =
+    hasValue(financials.accountsPayable) && hasValue(financials.costOfSales) && n(financials.costOfSales) > 0
+      ? n(financials.accountsPayable) / (n(financials.costOfSales) / 12)
+      : null;
 
   return {
     grossMarginRatio: safeRatio(financials.grossProfit, financials.sales),
@@ -48,6 +60,9 @@ export function calculateIndicators(
     ordinaryMarginRatio: safeRatio(financials.ordinaryProfit, financials.sales),
     debtMonthlySalesRatio: hasValue(financials.sales) && n(financials.sales) > 0 ? totalDebt / (n(financials.sales) / 12) : null,
     debtRepaymentYears,
+    receivableCollectionMonths,
+    inventoryTurnoverMonths,
+    payablePaymentMonths,
     liquidityRatio: hasValue(financials.cash) && hasValue(financials.sales) && n(financials.sales) > 0
       ? n(financials.cash) / (n(financials.sales) / 12)
       : null,
